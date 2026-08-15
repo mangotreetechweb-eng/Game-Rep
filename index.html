@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forever & Always - Romantic Proposal & Love Game 💖🎮</title>
+    <meta name="description" content="An interactive romantic proposal experience and love mini-game engine.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@400;600;700&family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Animated Canvas & Ambient Glows -->
+    <canvas id="bg-canvas"></canvas>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="floating-hearts-container" id="hearts-container"></div>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-heart pulse-icon"></i>
+            <span>Forever&Always</span>
+        </div>
+        <div class="nav-actions">
+            <button id="customize-btn" class="nav-btn" title="Create Custom Proposal">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Customize
+            </button>
+            <button id="sound-btn" class="nav-btn sound-active" title="Toggle Sound Effects">
+                <i class="fa-solid fa-volume-high" id="sound-icon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- PROPOSAL CARD VIEW (STAGE 1) -->
+        <section id="proposal-view" class="card glass-card">
+            <div class="badge-tag">
+                <i class="fa-solid fa-sparkles"></i> Special Question For You
+            </div>
+
+            <!-- Cute AI Image Container -->
+            <div class="image-wrapper">
+                <img src="assets/cute_proposal_cat.jpg" alt="Cute Proposal Kitten" id="proposal-img" class="proposal-illustration">
+                <div class="image-glow"></div>
+            </div>
+
+            <!-- Proposal Heading & Message -->
+            <div class="proposal-content">
+                <h1 id="proposal-heading" class="proposal-title">
+                    My Dearest <span id="crush-name-display" class="highlight-name">Sweetheart</span>,<br>
+                    <span id="question-text-display">Will You Be Mine Forever?</span>
+                </h1>
+                <p id="romantic-subtitle" class="subtitle">
+                    "From the moment I met you, my heart knew you were special. Will you take my hand and write our story together?" 💖
+                </p>
+            </div>
+
+            <!-- Dynamic Counter -->
+            <div id="dodge-badge" class="dodge-badge hidden">
+                <i class="fa-solid fa-shield-cat"></i> Attempted 'No': <span id="dodge-counter">0</span> times 😜
+            </div>
+
+            <!-- Action Buttons Area -->
+            <div class="buttons-container" id="buttons-boundary">
+                <button id="yes-btn" class="btn btn-yes">
+                    <span class="btn-text">YES, OF COURSE! 💖</span>
+                    <i class="fa-solid fa-heart btn-icon"></i>
+                    <span class="btn-sparkle"></span>
+                </button>
+
+                <button id="no-btn" class="btn btn-no">
+                    <span id="no-btn-text" class="btn-text">No 🙈</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- CELEBRATION & LOVE GAME HUB (STAGE 2 - 5) -->
+        <section id="celebration-view" class="card glass-card celebration-card hidden">
+            <!-- Level Stepper Bar -->
+            <div class="game-stepper">
+                <div class="step-item active" data-step="1">
+                    <div class="step-circle">1</div>
+                    <span>Proposal</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step-item" data-step="2">
+                    <div class="step-circle">2</div>
+                    <span>Heart Catcher</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step-item" data-step="3">
+                    <div class="step-circle">3</div>
+                    <span>Destiny Wheel</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step-item" data-step="4">
+                    <div class="step-circle">4</div>
+                    <span>Dream Date</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step-item" data-step="5">
+                    <div class="step-circle">5</div>
+                    <span>Certificate</span>
+                </div>
+            </div>
+
+            <div class="celebration-header">
+                <div class="celebration-img-container">
+                    <img src="assets/celebration_love.jpg" alt="Love Celebration" id="main-game-img" class="celebration-illustration">
+                </div>
+                <div class="celebration-title-wrap">
+                    <div class="badge-tag success-badge">
+                        <i class="fa-solid fa-trophy"></i> Love Match: 100% Perfect! 💕
+                    </div>
+                    <h1 class="celebration-title" id="game-title">YOU SAID YES! 🎉💘</h1>
+                    <p class="celebration-subtitle" id="game-subtitle">Welcome to our Love Adventure Game! Complete the levels below!</p>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="tab-nav">
+                <button class="tab-btn active" data-tab="tab-catcher">
+                    <i class="fa-solid fa-gamepad"></i> 1. Heart Catcher
+                </button>
+                <button class="tab-btn" data-tab="tab-wheel">
+                    <i class="fa-solid fa-dharmachakra"></i> 2. Destiny Wheel
+                </button>
+                <button class="tab-btn" data-tab="tab-story">
+                    <i class="fa-solid fa-heart-circle-bolt"></i> 3. Dream Date
+                </button>
+                <button class="tab-btn" data-tab="tab-letter">
+                    <i class="fa-solid fa-envelope-open-text"></i> Love Letter
+                </button>
+                <button class="tab-btn" data-tab="tab-certificate">
+                    <i class="fa-solid fa-scroll"></i> Certificate
+                </button>
+            </div>
+
+            <!-- TAB 1: HEART CATCHER MINI-GAME -->
+            <div id="tab-catcher" class="tab-content active">
+                <div class="game-hud">
+                    <div class="hud-box">
+                        <span class="hud-label"><i class="fa-solid fa-star"></i> Love Score:</span>
+                        <span id="catcher-score" class="hud-value">0 / 1000</span>
+                    </div>
+                    <div class="hud-box">
+                        <span class="hud-label"><i class="fa-solid fa-heart"></i> Hearts Caught:</span>
+                        <span id="catcher-count" class="hud-value">0 / 10</span>
+                    </div>
+                </div>
+
+                <div id="catcher-playarea" class="catcher-playarea">
+                    <div class="catcher-instructions" id="catcher-start-prompt">
+                        <i class="fa-solid fa-hand-pointer pulse-icon"></i>
+                        <h3>Catch 10 Floating Hearts!</h3>
+                        <p>Click on the floating hearts to pop them and unlock secret reasons why I love you!</p>
+                        <button id="start-catcher-btn" class="btn btn-yes btn-sm mt-2">
+                            <i class="fa-solid fa-play"></i> Start Heart Catcher Game
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Reason Popup Modal Notification -->
+                <div id="reason-toast" class="reason-toast hidden">
+                    <i class="fa-solid fa-heart"></i> <span id="reason-toast-text">Your smile melts my heart!</span>
+                </div>
+            </div>
+
+            <!-- TAB 2: WHEEL OF ROMANTIC DESTINY -->
+            <div id="tab-wheel" class="tab-content">
+                <div class="wheel-game-container">
+                    <h3><i class="fa-solid fa-dharmachakra"></i> Spin The Wheel of Romantic Destiny!</h3>
+                    <p class="planner-desc">Spin the wheel to win your guaranteed romantic prize!</p>
+
+                    <div class="wheel-wrapper">
+                        <div class="wheel-pointer"><i class="fa-solid fa-location-pin"></i></div>
+                        <canvas id="wheel-canvas" width="340" height="340"></canvas>
+                    </div>
+
+                    <button id="spin-wheel-btn" class="btn btn-yes mt-2">
+                        <i class="fa-solid fa-rotate"></i> SPIN THE WHEEL 🎡
+                    </button>
+
+                    <div id="wheel-result-card" class="wheel-result-card hidden">
+                        <div class="badge-tag success-badge"><i class="fa-solid fa-gift"></i> Prize Unlocked!</div>
+                        <h4 id="wheel-prize-title">1,000 Unlimited Warm Hugs! 🤗</h4>
+                        <p id="wheel-prize-desc">Valid anytime, anywhere! Show this card to redeem!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: DREAM DATE STORY MODE -->
+            <div id="tab-story" class="tab-content">
+                <div class="story-builder-container">
+                    <h3><i class="fa-solid fa-sparkles"></i> Build Our Ideal Dream Date Story</h3>
+                    <p class="planner-desc">Choose your favorite scenery, activity, and sweet treat!</p>
+
+                    <div class="story-step-title">Step 1: Choose Our Romantic Scenery</div>
+                    <div class="scenery-grid">
+                        <div class="scenery-card selected" data-bg="assets/fairytale_castle_romance.jpg" data-name="Fairytale Lantern Night">
+                            <img src="assets/fairytale_castle_romance.jpg" alt="Fairytale Castle">
+                            <div class="scenery-info">
+                                <h4>Fairytale Lantern Night</h4>
+                                <p>Cherry blossoms & floating sky lanterns</p>
+                            </div>
+                        </div>
+                        <div class="scenery-card" data-bg="assets/beach_sunset_romance.jpg" data-name="Golden Hour Beach Sunset">
+                            <img src="assets/beach_sunset_romance.jpg" alt="Beach Sunset">
+                            <div class="scenery-info">
+                                <h4>Beach Sunset in Sand Heart</h4>
+                                <p>Golden hour ocean waves & candles</p>
+                            </div>
+                        </div>
+                        <div class="scenery-card" data-bg="assets/cozy_fireplace_love.jpg" data-name="Cozy Fireplace & Snow">
+                            <img src="assets/cozy_fireplace_love.jpg" alt="Cozy Fireplace">
+                            <div class="scenery-info">
+                                <h4>Cozy Winter Fireplace</h4>
+                                <p>Warm blanket, hot chocolate & snow</p>
+                            </div>
+                        </div>
+                        <div class="scenery-card" data-bg="assets/romantic_date.jpg" data-name="Candlelight Dinner">
+                            <img src="assets/romantic_date.jpg" alt="Candlelight Dinner">
+                            <div class="scenery-info">
+                                <h4>Candlelight Balcony</h4>
+                                <p>Roses, champagne & soft music</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="story-step-title mt-2">Step 2: Choose Our Main Activity</div>
+                    <div class="activity-options">
+                        <button class="activity-chip selected" data-act="Slow Dancing Under The Stars">💃 Slow Dancing Under Stars</button>
+                        <button class="activity-chip" data-act="Cooking Gourmet Dinner Together">👨‍🍳 Cooking Together</button>
+                        <button class="activity-chip" data-act="Sharing Late Night Secrets">🌙 Late Night Deep Talks</button>
+                        <button class="activity-chip" data-act="Long Romantic Walk">👣 Hand-in-Hand Walk</button>
+                    </div>
+
+                    <div class="story-summary-box mt-2">
+                        <h4><i class="fa-solid fa-bookmark"></i> Our Dream Date Plan:</h4>
+                        <p id="story-summary-text">A romantic <b>Fairytale Lantern Night</b> filled with <b>Slow Dancing Under The Stars</b>! 💕</p>
+                        <button id="lock-story-btn" class="btn btn-yes btn-sm mt-2">
+                            <i class="fa-solid fa-heart"></i> Save & Lock Our Story
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: LOVE LETTER -->
+            <div id="tab-letter" class="tab-content">
+                <div class="letter-box">
+                    <div class="letter-stamp"><i class="fa-solid fa-stamp"></i> Sealed With Love</div>
+                    <h2 class="letter-greeting">Dearest <span class="receiver-name-span">My Love</span>,</h2>
+                    <div class="letter-body" id="typewriter-letter">
+                        <!-- Filled dynamically -->
+                    </div>
+                    <div class="letter-signature">
+                        Forever Yours,<br>
+                        <span id="sender-name-span" class="signature-name">Your Secret Admirer</span> ❤️
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: CERTIFICATE OF ETERNAL LOVE -->
+            <div id="tab-certificate" class="tab-content">
+                <div class="certificate-box">
+                    <div class="cert-border">
+                        <div class="cert-header">
+                            <i class="fa-solid fa-crown cert-crown"></i>
+                            <h2 class="cert-title">CERTIFICATE OF ETERNAL LOVE</h2>
+                            <p class="cert-subtitle">Official License of Infinite Togetherness</p>
+                        </div>
+                        <div class="cert-body">
+                            <p>This is to officially certify that</p>
+                            <h3 class="cert-names"><span class="receiver-name-span">Sweetheart</span> & <span id="cert-sender">Your Love</span></h3>
+                            <p>are hereby declared <b>100% Soulmates & Best Partners Forever</b>!</p>
+                            <div class="cert-details">
+                                <div><i class="fa-solid fa-calendar-check"></i> Date Issued: <span id="cert-date">Today</span></div>
+                                <div><i class="fa-solid fa-heart-pulse"></i> Love Level: <b>Infinite %</b></div>
+                            </div>
+                        </div>
+                        <div class="cert-footer">
+                            <div class="cert-seal">
+                                <i class="fa-solid fa-award"></i>
+                                <span>OFFICIAL SEAL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Restart / Replay Button -->
+            <div class="celebration-footer">
+                <button id="replay-btn" class="nav-btn">
+                    <i class="fa-solid fa-rotate-left"></i> Experience Proposal & Game Again
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- CUSTOMIZE PROPOSAL MODAL -->
+    <div id="customize-modal" class="modal-backdrop hidden">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-heart-circle-plus"></i> Create Custom Proposal</h2>
+                <button id="close-modal-btn" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="input-to"><i class="fa-solid fa-user-heart"></i> Partner / Crush's Name:</label>
+                    <input type="text" id="input-to" placeholder="e.g. Simran, Aarav, Priya..." value="Sweetheart">
+                </div>
+                <div class="form-group">
+                    <label for="input-from"><i class="fa-solid fa-feather"></i> Your Name (Sender):</label>
+                    <input type="text" id="input-from" placeholder="e.g. Rahul, Alex, Kabir..." value="Your Love">
+                </div>
+                <div class="form-group">
+                    <label for="input-question"><i class="fa-solid fa-comments"></i> Proposal Question:</label>
+                    <select id="input-preset-q" class="preset-select">
+                        <option value="Will You Be Mine Forever?">Will You Be Mine Forever? 💖</option>
+                        <option value="Will You Be My Valentine?">Will You Be My Valentine? 🌹</option>
+                        <option value="Will You Marry Me?">Will You Marry Me? 💍</option>
+                        <option value="Will You Go On A Date With Me?">Will You Go On A Date With Me? ☕</option>
+                        <option value="custom">-- Type Custom Question --</option>
+                    </select>
+                    <input type="text" id="input-question-custom" class="hidden mt-2" placeholder="Type your custom question here...">
+                </div>
+                <div class="form-group">
+                    <label for="input-message"><i class="fa-solid fa-paper-plane"></i> Secret Romantic Message:</label>
+                    <textarea id="input-message" rows="3" placeholder="Write a short message that will appear in the love letter..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-preview-btn" class="btn btn-yes btn-sm">
+                    <i class="fa-solid fa-eye"></i> Apply & Preview
+                </button>
+                <button id="copy-link-btn" class="btn btn-no btn-sm">
+                    <i class="fa-solid fa-link"></i> Copy Shareable Link 🔗
+                </button>
+            </div>
+            <div id="link-copied-toast" class="toast hidden">
+                <i class="fa-solid fa-circle-check"></i> Personalized link copied to clipboard! Send it to your love! 💕
+            </div>
+        </div>
+    </div>
+
+    <!-- External Canvas Confetti library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
